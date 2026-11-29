@@ -118,13 +118,6 @@ Free-tier limits change, so check the provider's page. If no LLM is reachable, t
 | `LLM unavailable` in the AI panel | Install and start Ollama, or set the `LLM_*` variables. Rule-based fallback is used meanwhile |
 | Text looks different (font) | The Google font needs internet; the page falls back to a system font offline |
 
-## Wireshark evidence for your report
-
-1. Start a capture on **Loopback: lo0**.
-2. Use the filter `tcp.port==2222 || udp.port==5354`.
-3. Click **Brute force** or **UDP probe** in the dashboard.
-
-You should see SYN, SYN-ACK, ACK before each TCP connection, FIN/RST at the end, and bare datagrams with no handshake for UDP.
 
 ## Suggested demo script
 
@@ -134,7 +127,6 @@ You should see SYN, SYN-ACK, ACK before each TCP connection, FIN/RST at the end,
 4. Click **UDP probe**: amber bars appear, and the UDP chips light up with state `none`.
 5. Point at the TCP/UDP panel and explain handshake vs connectionless.
 6. Click **Analyze alerts**, read the report, then **Approve** a block and show the traffic being dropped.
-7. Show the Wireshark capture of the same traffic.
 
 ## Security notes
 
@@ -151,3 +143,7 @@ You should see SYN, SYN-ACK, ACK before each TCP connection, FIN/RST at the end,
 - `analyst.py` AI incident report and firewall rule suggestions
 - `attacker.py` port scan, brute force and UDP probe simulator
 - `static/index.html` dashboard
+
+---------------------------------------
+Siti Aisyah R - 
+Dept. Computer and Information Security
