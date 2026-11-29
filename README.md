@@ -22,6 +22,21 @@ attacker.py --TCP/UDP--> honeypot.py (asyncio) --> main.py: event hub + detector
                                     analyst.py --> LLM (Ollama / Groq / Gemini) or rule-based fallback
 ```
 
+## Screenshots
+ 
+**1. Dashboard before any traffic.** The header lists the listening TCP and UDP ports.
+ 
+![Tripwire dashboard idle](docs/01-dashboard-idle.png)
+ 
+**2. Simulated attacks detected.** Two simulated attackers (127.0.0.1 and 127.0.0.2) triggered port scan, brute force and UDP flood alerts. The live feed shows TCP connections going from ESTABLISHED to CLOSED, and the AI analyst has written an incident report using a local LLM (llama3.2:3b).
+ 
+![Attacks detected with AI report](docs/02-attacks-detected.png)
+ 
+**3. Human-approved blocking.** After the analyst suggested blocking both IPs and the operator approved, the honeypot drops their traffic. The feed shows UDP datagrams marked "dropped by firewall rule".
+ 
+![AI report and blocked traffic](docs/03-ai-report-and-blocking.png)
+
+
 ## Quick start (macOS)
 
 Requires Python 3.9 or newer.
