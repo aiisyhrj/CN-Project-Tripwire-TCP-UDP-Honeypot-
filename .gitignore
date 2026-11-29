@@ -1,0 +1,13 @@
+# Python virtual environment and cache
+.venv/
+__pycache__/
+*.pyc
+
+# Local honeypot database (your own test data)
+tripwire.db
+
+# Secrets: never publish API keys
+.env
+
+# macOS
+.DS_Store
